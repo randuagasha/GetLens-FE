@@ -25,8 +25,8 @@ export default function Navbar() {
           {links.map(([label, href]) => <a className="nav-link" key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
         </nav>
         <div className="nav-actions">
-          <a className="login-link" href="mailto:hello@getlens.example?subject=GetLens%20account">Log in</a>
-          <a className="button button-dark nav-cta" href="#equipment">Get started</a>
+          <a className="login-link" href="/auth/login">Log in</a>
+          <a className="button button-dark nav-cta" href="/auth/register">Get started</a>
         </div>
         <button className="menu-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
           <span /><span />
