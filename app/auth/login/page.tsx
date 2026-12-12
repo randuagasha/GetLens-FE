@@ -18,8 +18,11 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      await authRequest("/auth/login", { email: email.trim().toLowerCase(), password });
-      router.push("/");
+      const result = await authRequest<{ data: { user: { role: "USER" | "ADMIN" } } }>("/auth/login", {
+        email: email.trim().toLowerCase(),
+        password,
+      });
+      router.replace(result.data.user.role === "USER" ? "/home" : "/");
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : "Belum dapat masuk. Coba lagi.";
       setError(message);
