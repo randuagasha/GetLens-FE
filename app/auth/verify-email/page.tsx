@@ -82,7 +82,6 @@ export default function VerifyEmailPage() {
             <p className="auth-eyebrow">Satu langkah lagi</p><h1 id="verify-title">Cek emailmu.</h1>
             <p className="auth-intro">Masukkan kode 6 angka yang dikirim ke alamat email pendaftaran. Kode berlaku selama 5 menit.</p>
             <form className="auth-form" onSubmit={submit}>
-              <div className="auth-field"><label htmlFor="verify-email">Email pendaftaran</label><input className="auth-input" id="verify-email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="nama@email.com" value={email} onChange={(event) => { setEmail(event.target.value); sessionStorage.setItem("getlensPendingEmail", event.target.value.trim().toLowerCase()); }} /></div>
               <div className="auth-field"><label htmlFor="verification-code">Kode verifikasi</label><input className="auth-input auth-code" id="verification-code" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} minLength={6} required placeholder="000000" value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))} aria-describedby="otp-help" /><span id="otp-help" className="auth-loading">Hanya angka. Anda juga bisa menempelkan kode dari email.</span></div>
               {error && <div className="auth-error" role="alert">{error}</div>}
               {message && <div className="auth-info" role="status">{message}</div>}
